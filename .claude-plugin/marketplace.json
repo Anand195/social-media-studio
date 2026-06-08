@@ -1,0 +1,17 @@
+{
+  "$schema": "https://anthropic.com/claude-code/marketplace.schema.json",
+  "name": "social-media-studio",
+  "description": "Multi-platform social media content studio for Claude Code. One /social command generates researched, branded, A/B content for 6 platforms with 7 themes.",
+  "owner": {
+    "name": "Anand Shrivastava",
+    "url": "https://github.com/Anand195"
+  },
+  "plugins": [
+    {
+      "name": "social-media-studio",
+      "description": "Generate researched, branded, A/B content for 6 platforms via /social command",
+      "source": "./",
+      "category": "productivity"
+    }
+  ]
+}

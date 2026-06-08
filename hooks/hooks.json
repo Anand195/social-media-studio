@@ -1,0 +1,16 @@
+{
+  "hooks": {
+    "SessionStart": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "cat \"${CLAUDE_PLUGIN_ROOT}/brand.md\" 2>/dev/null || echo 'Brand context: no brand.md found. Use /social [topic] to generate content.'",
+            "timeout": 5,
+            "statusMessage": "Loading brand context for Social Media Studio..."
+          }
+        ]
+      }
+    ]
+  }
+}

@@ -1,0 +1,32 @@
+{
+  "name": "social-media-studio",
+  "description": "Multi-platform social media content studio — /social [topic] to generate researched, branded, A/B content for Instagram, LinkedIn, Twitter/X, YouTube, TikTok, and Facebook in a single downloadable HTML page with 7 themes.",
+  "version": "1.0.0",
+  "author": {
+    "name": "Anand Shrivastava",
+    "url": "https://github.com/Anand195"
+  },
+  "homepage": "https://github.com/Anand195/social-media-studio",
+  "license": "MIT",
+  "skills": [
+    "./skills/content-engine",
+    "./skills/visual-engine"
+  ],
+  "commands": [
+    "./commands/social.md"
+  ],
+  "hooks": {
+    "SessionStart": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "cat \"${CLAUDE_PLUGIN_ROOT}/brand.md\" 2>/dev/null || echo 'Brand context: no brand.md found. Use /social [topic] to generate content.'",
+            "timeout": 5,
+            "statusMessage": "Loading brand context for Social Media Studio..."
+          }
+        ]
+      }
+    ]
+  }
+}
