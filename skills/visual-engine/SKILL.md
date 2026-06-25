@@ -12,6 +12,12 @@ description: >
 You receive a structured content object from content-engine + a theme identifier + brand colors.
 You generate ONE self-contained HTML file. Nothing else.
 
+> **This is Track A of the image system** — brand-exact structured graphics (carousels,
+> cards, mockups) rendered in HTML/CSS and exported to real PNGs via export.py, with NO
+> external tool or API key. For photographic / illustrative / whiteboard / hero / thumbnail
+> imagery, the /social pipeline routes to the **image-prompt skill (Track B)** instead,
+> which outputs a ready-to-paste Gemini prompt. Do not fake photographic AI art in HTML.
+
 ---
 
 ## STEP 1 — THEME RESOLUTION
@@ -176,17 +182,21 @@ No external JS libraries. Google Fonts CDN only.
 
 ## STEP 3 — PER-PLATFORM VISUAL SPECS
 
-### INSTAGRAM — Carousel Component
-- Frame: 420px × 525px (exports 1080×1350px at 2.571× scale)
-- Apply active theme's design system to ALL slides
-- Slide 1: Title (full background, no card, big Fredoka One headline)
-- Slides 2-N: Content cards (card on background, icon + headline + body + image)
-- Last slide: CTA (full background, CTA text, handle, brand colors)
-- Progress bar: bottom of every slide
-- Navigation: ‹ › buttons below, slide counter
-- TWO carousels rendered: Variant A carousel + Variant B carousel
-  → Toggled via A/B buttons above the visual panel
-- Download button: "⬇ Download Carousel HTML" → JS Blob download of standalone carousel
+### INSTAGRAM / LINKEDIN — Carousel Component (formal anatomy)
+- Frame: 420px × 525px (exports 1080×1350px at 2.571× scale = 4:5, the 2026 feed default for IG & LinkedIn)
+- Slide count: 5-8 total (1 cover + 3-6 body + 1 CTA). Do not exceed 8.
+- Apply the active theme's design system identically to ALL slides so the set reads as one carousel.
+- Slide 1 — COVER: full-background hook headline, no card, big headline font. Handle small in a corner.
+  Visually DISTINCT from body slides.
+- Slides 2..(N-1) — BODY: one idea per slide, <= 15 words on-card. Card on background with
+  icon/number + headline + short body. Brand handle in the footer of EVERY body slide.
+- Slide N — CTA: full-background CTA text + handle + identity badge. Visually distinct.
+  Identity badge follows brand.md IDENTITY_MODE:
+    • company  → LOGO_TEXT + LOGO_ICON (or LOGO_IMAGE if provided)
+    • personal → PERSON_NAME + PROFILE_IMAGE head-shot (or initials avatar if no image)
+- Progress bar: bottom of every slide. Navigation: ‹ › buttons below + slide counter.
+- TWO carousels rendered: Variant A + Variant B, toggled via A/B buttons above the visual panel.
+- Download button: "⬇ Download Carousel HTML" → JS Blob download of the standalone carousel.
 
 ### LINKEDIN — Post Card (1200×628px proportioned)
 - White card mockup in LinkedIn style
@@ -298,5 +308,8 @@ python export.py --platform lk
 | Both A/B variants always in HTML source | Delete inactive variant from HTML |
 | Apply active theme to ALL 6 platform mockups | Apply theme only to carousel |
 | Brand handle from brand.md unless overridden | Hardcode a handle |
+| Carousel/feed graphics at 4:5 (1080×1350) — 2026 default | Use 1:1 square as the carousel default |
+| CTA-slide identity badge follows brand.md IDENTITY_MODE | Mix company logo and personal head-shot |
+| Hand photographic/AI art to image-prompt (Track B) | Fake photoreal imagery in HTML/CSS |
 | Embed all scripts inline | Use external JS libraries |
 | Use `onerror="this.style.display='none'"` on web images | Let broken images break layout |

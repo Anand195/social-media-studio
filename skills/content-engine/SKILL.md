@@ -108,6 +108,7 @@ Generate content for each requested platform. Apply rules strictly:
 - Hashtag count: 25-30 tags (mix: 5 niche + 10 mid + 10 broad + 5 brand)
 - Emoji: 1-2 per paragraph max — purposeful, not decorative
 - CTA: Save-worthy or DM-trigger (not "link in bio" alone)
+- Reel: if requested, also produce an Instagram Reels script (see STEP 7)
 
 ### LINKEDIN
 - Char count: 1,200-1,800 characters (long enough to require "see more" click)
@@ -187,7 +188,34 @@ Generate content for each requested platform. Apply rules strictly:
 
 ---
 
-## STEP 7 — OUTPUT FORMAT
+## STEP 7 — REELS & VIDEO SCRIPTS (any platform, on demand)
+
+Never lock the user to one platform. Produce a video/Reel/Short script for ANY platform
+the user asks for — "give me the Reel script", "make a YouTube Short", "TikTok version",
+"a LinkedIn video" — and for every platform passed in the platforms list that is video-capable
+(Instagram Reels, YouTube Shorts, YouTube long-form, TikTok, Facebook Reels, LinkedIn video).
+If the user did NOT ask for video and the platform is text-first, skip the script for it.
+
+### Short-form script structure (Reels / Shorts / TikTok, 30-60s)
+For each requested short-video platform, output:
+- HOOK (0-3s): spoken line + the exact on-screen text overlay. Must stop the scroll.
+- RETENTION (3-8s): validate the hook / restate the promise so they keep watching.
+- BEAT 1 / BEAT 2 / BEAT 3: one point each, with a timestamp, the spoken line, the
+  on-screen overlay text, and a one-line B-roll / visual direction.
+- CTA (final ~5s): one specific action (comment a trigger word, follow, link in bio).
+- CAPTION + platform hashtags (per STEP 6 counts).
+Aspect ratio is always 9:16 (1080x1920). Keep on-screen text short and centred (centre
+third) so platform UI does not cover it.
+
+### Long-form script outline (YouTube long-form)
+Use the SPF frame (STEP 3): Search-optimised title, 30s Promise intro, then 3-6 chapters
+that Fulfil the promise. Give each chapter a timestamp, a talking-point summary, and a
+visual/B-roll note. Include the description hook (first 2 lines) and an end-screen CTA.
+
+Reuse the SAME verified research data and hook as the written posts — only the format changes.
+Never invent statistics for a script; cite the same sources recorded in STEP 1.
+
+## STEP 8 — OUTPUT FORMAT
 
 Return a structured content object with this exact shape:
 
@@ -206,7 +234,8 @@ Return a structured content object with this exact shape:
       "variant_a": { "hook_type": "DATA", "caption": "...", "hashtags": [...], "cta": "..." },
       "variant_b": { "hook_type": "STORY", "caption": "...", "hashtags": [...], "cta": "..." },
       "carousel_points": ["point1", "point2", "point3"],
-      "image_search_query": "search term"
+      "image_search_query": "search term",
+      "reel_script": { "hook": "...", "retention": "...", "beats": [{"t": "0-3s", "say": "...", "overlay": "...", "broll": "..."}], "cta": "...", "caption": "...", "hashtags": [] }
     },
     "linkedin": {
       "variant_a": { "hook_type": "CONTRARIAN", "post": "...", "hashtags": [...] },
@@ -218,7 +247,9 @@ Return a structured content object with this exact shape:
     },
     "youtube": {
       "variant_a": { "title": "...", "thumbnail_text": "...", "description": "...", "tags": [...] },
-      "variant_b": { "title": "...", "thumbnail_text": "...", "description": "...", "tags": [...] }
+      "variant_b": { "title": "...", "thumbnail_text": "...", "description": "...", "tags": [...] },
+      "short_script": { "hook": "...", "retention": "...", "beats": [{"t": "0-3s", "say": "...", "overlay": "...", "broll": "..."}], "cta": "...", "caption": "..." },
+      "longform_outline": { "title": "...", "intro_promise": "...", "chapters": [{"t": "0:00", "point": "...", "broll": "..."}], "description_hook": "...", "end_cta": "..." }
     },
     "tiktok": {
       "variant_a": { "hook_type": "POV", "script": "...", "overlays": [...], "caption": "..." },
@@ -236,5 +267,9 @@ Return a structured content object with this exact shape:
   }
 }
 ```
+
+Only include the platforms that were requested (never pad with platforms the user did not
+ask for). Include reel_script / short_script / longform_outline ONLY for platforms where the
+user asked for a video/Reel/Short, or where the platform is inherently video (TikTok, Shorts).
 
 Pass this object directly to the visual-engine skill. Do NOT render HTML.

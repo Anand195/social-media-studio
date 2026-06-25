@@ -1,7 +1,7 @@
 {
   "name": "social-media-studio",
-  "description": "Multi-platform social media content studio — /social [topic] to generate researched, branded, A/B content for Instagram, LinkedIn, Twitter/X, YouTube, TikTok, and Facebook in a single downloadable HTML page with 7 themes.",
-  "version": "1.0.0",
+  "description": "Multi-platform social media content studio \u2014 /social [topic] generates researched, branded, A/B copy + reels/video scripts for Instagram, LinkedIn, Twitter/X, YouTube, TikTok and Facebook, with a dual-track image system: brand-exact HTML/PNG graphics (Track A) plus ready-to-paste Gemini Nano Banana image prompts (Track B). Optional voice-builder personalises the tone.",
+  "version": "2.2.0",
   "author": {
     "name": "Anand Shrivastava",
     "url": "https://github.com/Anand195"
@@ -10,7 +10,9 @@
   "license": "MIT",
   "skills": [
     "./skills/content-engine",
-    "./skills/visual-engine"
+    "./skills/visual-engine",
+    "./skills/image-prompt",
+    "./skills/voice-builder"
   ],
   "commands": [
     "./commands/social.md"

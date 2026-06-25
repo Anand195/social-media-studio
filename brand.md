@@ -1,6 +1,7 @@
 # Brand Context
 # Loaded at every session start by the SessionStart hook.
 # Edit this file to update branding across all platforms instantly.
+# This is a TEMPLATE — fill in your own values. /social and the image skills read it.
 
 ## Identity
 BRAND_NAME:     Your Brand
@@ -15,6 +16,16 @@ LOGO_TEXT:      Your Brand
 LOGO_ICON:      ✦
 LOCATION:       Your City, Country
 WEBSITE:        yourwebsite.com
+
+## Identity Mode (drives the carousel CTA slide + image prompts)
+# company  → CTA slide and image prompts use LOGO_TEXT + LOGO_ICON (or LOGO_IMAGE if set)
+# personal → CTA slide and image prompts use PERSON_NAME + PROFILE_IMAGE (a head-shot)
+IDENTITY_MODE:  company
+# Options: company | personal
+LOGO_IMAGE:     # optional path/URL to a logo PNG with transparent background
+PERSON_NAME:    Your Name
+PERSON_TITLE:   Founder, Your Brand
+PROFILE_IMAGE:  # optional path/URL to a square head-shot for personal carousels
 
 ## Default CTA Options
 CTA_PRIMARY:    DM "KEYWORD" to get started
@@ -41,5 +52,10 @@ DEFAULT_THEME:  scaleyukti
 # Options: scaleyukti | webwave | whiteboard | claude-theme | gemini-theme | universal-ai | alliance
 
 ## Override Handle Rule
-# If user specifies a handle override in the /social command (e.g., "as BrandName"),
+# If the user specifies a handle override in the /social command (e.g., "as BrandName"),
 # that handle takes precedence for that session only.
+
+## Voice Layer (optional)
+# If about-me.md and voice.md exist in the project root (built by the voice-builder skill),
+# content-engine reads them and applies that personal voice ON TOP of the tone above.
+# brand.md always remains the fallback when those files are absent.

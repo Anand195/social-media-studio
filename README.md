@@ -2,7 +2,7 @@
 
 Generate researched, branded, A/B-tested social media content for **6 platforms** in a single command. Works inside Claude Code.
 
-One `/social [topic]` → research-backed copy for Instagram, LinkedIn, Twitter/X, YouTube, TikTok, and Facebook, rendered as a downloadable HTML page with **7 visual themes** and A/B variants.
+One `/social [topic]` → research-backed copy **plus reels/video scripts** for Instagram, LinkedIn, Twitter/X, YouTube, TikTok, and Facebook, rendered as a downloadable HTML page with **7 visual themes** and A/B variants. **v2.2** adds a dual-track image system (brand-exact HTML/PNG graphics + ready-to-paste Gemini Nano Banana prompts) and an optional `voice-builder` for personalised tone.
 
 ---
 
@@ -45,6 +45,22 @@ One `/social [topic]` → research-backed copy for Instagram, LinkedIn, Twitter/
 /social our new product launch as BrandName --platforms lk,ig
 ```
 
+### With AI image prompts (Track B)
+```bash
+/social cold email tips --platforms lk,ig --images
+```
+
+### One platform on demand (never locked to one)
+```bash
+/social our case study --platforms lk        # "make a LinkedIn version"
+```
+
+### Personalise the voice (optional)
+```text
+build my voice          # runs voice-builder → about-me.md + voice.md
+design an image for this # runs image-prompt → ready-to-paste Gemini prompt
+```
+
 ---
 
 ## Themes
@@ -74,6 +90,9 @@ Each `/social` call generates:
 - **Copy buttons** for every text block
 - **Download buttons** per platform
 - **Theme switcher** — change all 6 platform skins instantly
+- **Reels / video scripts** for any requested platform (IG Reels, YouTube Shorts + long-form, TikTok)
+- **Track B AI image prompts** (with `--images`) — ready-to-paste Gemini Nano Banana prompts at correct 2026 dimensions
+- **Optional personal voice** — `voice-builder` learns your style; `image-prompt` designs AI visuals
 
 ### PNG Export
 
@@ -88,6 +107,32 @@ Supports individual platforms: `--platform ig`, `--platform lk`, `--platform tw`
 
 ---
 
+## Reading the HTML output
+
+Every `/social` run produces **one self-contained HTML page**. Open it in a browser:
+
+- **Tabs** across the top — one per platform (Instagram, LinkedIn, X, YouTube, TikTok, Facebook).
+- **Copy button** on every text block — one click puts it on your clipboard.
+- **A/B toggle** — switch between two angles (Variant A / Variant B).
+- **Carousel** preview with ‹ › arrows; **Download** buttons per platform + Download All.
+
+What each platform tab contains:
+
+| Platform | Included in the HTML |
+|----------|----------------------|
+| Instagram | Caption A/B · 30 hashtags · carousel (cover→body→CTA) · Reel script · AI image prompt |
+| LinkedIn | Post A/B · hashtags · 4:5 carousel |
+| Twitter / X | 7-tweet thread (each copy-ready) |
+| YouTube | **Title · description + chapters · SEO keywords · tags** · thumbnail text · thumbnail prompt · Short script · long-form outline |
+| TikTok | 60s script · on-screen overlays · caption |
+| Facebook | Post · image concept · hashtags |
+
+See the full breakdown in the **[User Manual](USER_MANUAL.md)**, or open the
+**[sample output](examples/sample-google-io-antigravity-2026.html)** (topic: *Google I/O 2026 / Antigravity 2.0*)
+to click through a real, SEO-optimised example across all six channels.
+
+---
+
 ## Plugin Structure
 
 ```
@@ -99,9 +144,14 @@ social-media-studio/
 │   └── social.md            # /social command orchestration
 ├── skills/
 │   ├── content-engine/
-│   │   └── SKILL.md         # Research + copywriting engine
-│   └── visual-engine/
-│       └── SKILL.md         # HTML rendering engine (7 themes)
+│   │   └── SKILL.md         # Research + copywriting + reels/video scripts
+│   ├── visual-engine/
+│   │   └── SKILL.md         # Track A — HTML/PNG rendering engine (7 themes)
+│   ├── image-prompt/
+│   │   └── SKILL.md         # Track B — Gemini Nano Banana prompt generator
+│   └── voice-builder/
+│       ├── SKILL.md         # Optional personal voice profile
+│       └── references/
 ├── hooks/
 │   └── hooks.json           # SessionStart brand preload
 ├── scripts/
@@ -144,11 +194,14 @@ Changes apply instantly — no plugin reload needed. The brand file is loaded fr
     │     ├─ Platform-native copy (AIDA/PAS/SPF frameworks)
     │     └─ Returns structured content JSON
     │
-    ├── Phase 4: visual-engine skill
+    ├── Phase 4: visual-engine skill (Track A)
     │     ├─ Theme resolution (auto-detect or explicit)
     │     ├─ 7-theme CSS system
-    │     ├─ 6 platform mockups with A/B toggle
-    │     └─ Generates self-contained HTML
+    │     ├─ 6 platform mockups + formal carousel anatomy
+    │     └─ Generates self-contained HTML (exports real PNGs)
+    │
+    ├── Phase 4B: image-prompt skill (Track B, with --images)
+    │     └─ Ready-to-paste Gemini Nano Banana prompts (2026 dimensions)
     │
     └── Phase 5: Deliver
           └─ Summary + HTML file + sources + export commands
@@ -182,6 +235,10 @@ MIT — free to use, modify, and distribute.
 ---
 
 ## Related
+
+- [User Manual](USER_MANUAL.md) — install, usage, and reading the HTML output
+- [Sample output](examples/sample-google-io-antigravity-2026.html) — all 6 channels, real example
+- [CHANGELOG](CHANGELOG.md) — v2.2 release notes and sources
 
 - [Claude Code Plugins Documentation](https://docs.anthropic.com/en/docs/claude-code/plugins)
 - [Caveman](https://github.com/juliusbrussee/caveman) — ultra-compressed communication mode
